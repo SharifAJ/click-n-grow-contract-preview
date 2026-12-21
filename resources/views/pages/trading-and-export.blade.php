@@ -132,7 +132,7 @@
                     </article>
                 @endforeach
             </div>
-        @else
+        @elseif (!$hasManagedCrops)
             @php
                 $sampleProducts = [
                     ['name' => 'Ashwagandha', 'parts' => 'Root | Dried | Powder', 'image' => $productImageByName['ashwagandha']],
@@ -162,6 +162,8 @@
                     </article>
                 @endforeach
             </div>
+        @else
+            <p class="text-center text-gray-600">No crops are currently listed.</p>
         @endif
     </section>
 

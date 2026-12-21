@@ -5,28 +5,24 @@ namespace App\Http\Controllers\ContractFarming;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Crop;
+use Illuminate\Support\Facades\DB;
 
 
 class CropController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    // public function index()
-    // {
-    //     $crops = Crop::orderBy('name', 'asc')->get(); // Sorted by name
-    //     return view('dashboard.contract_farming.crops.index', compact('crops'));
-
-        
-    // }
-
     public function index()
     {
-        $crops = Crop::latest('updated_at')->get(); // fetch latest records
-        // $crops = Crop::all();
-        return view('dashboard.contract_farming.crops.index', compact('crops'));
+        $showArchived = request()->boolean('archived');
+        $crops = Crop::query()
+            ->when(
+                $showArchived,
+                fn ($query) => $query->where('is_active', false),
+                fn ($query) => $query->active()
+            )
+            ->ordered()
+            ->get();
 
-        // return view('dashboard.contract_farming.crops.index', compact('crops'));
+        return view('dashboard.contract_farming.crops.index', compact('crops', 'showArchived'));
     }
 
 
@@ -137,17 +133,12 @@ class CropController extends Controller
             $crop->icon = $request->input('icon', '🌾');
             $crop->name = $validated['name'];
             $crop->description = $validated['description'];
-            $crop->details = $validated['details'];
+            $crop->details = $validated['details'] ?? null;
+            $crop->is_active = true;
+            $maxDisplayOrder = Crop::active()->max('display_order');
+            $crop->display_order = $maxDisplayOrder === null ? 0 : $maxDisplayOrder + 1;
 
-            // Handle sowing months - ensure it's always stored as JSON
-            if (!empty($validated['sowing_months'])) {
-                $crop->sowing_months = json_encode($validated['sowing_months']);
-            } else {
-                $crop->sowing_months = null;
-            }
-
-
-
+            $crop->sowing_months = $validated['sowing_months'] ?? [];
 
             // Handle PDF uploads
             if ($request->hasFile('pdf_en')) {
@@ -163,9 +154,9 @@ class CropController extends Controller
                 foreach ($request->file('images') as $image) {
                     $imagePaths[] = $image->store('crops/images', 'public');
                 }
-                $crop->images = json_encode($imagePaths);
+                $crop->images = $imagePaths;
             } else {
-                $crop->images = null;
+                $crop->images = [];
             }
             // Save the crop
             $crop->save();
@@ -239,7 +230,11 @@ public function edit($id)
 
     // Check if sowing_months is a string and decode if necessary
     if (is_string($crop->sowing_months)) {
-        $crop->sowing_months = json_decode($crop->sowing_months, true) ?? [];
+        $sowingMonths = json_decode($crop->sowing_months, true);
+        if (is_string($sowingMonths)) {
+            $sowingMonths = json_decode($sowingMonths, true);
+        }
+        $crop->sowing_months = is_array($sowingMonths) ? $sowingMonths : [];
     }
 
     return view('dashboard.contract_farming.crops.edit', compact('crop'));
@@ -256,7 +251,7 @@ public function edit($id)
 
         $validated = $request->validate([
             // 'icon' => 'required|string|max:10',
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:crops,name,' . $crop->id,
             'description' => 'required|string',
             'details' => 'nullable|string',
             'sowing_months' => 'nullable|array', // should be array
@@ -288,7 +283,16 @@ public function edit($id)
         }
 
         // Handle images
-        $existingImages = $crop->images ? json_decode($crop->images) : [];
+        $existingImages = $crop->images ?? [];
+        if (is_string($existingImages)) {
+            $existingImages = json_decode($existingImages, true);
+            if (is_string($existingImages)) {
+                $existingImages = json_decode($existingImages, true);
+            }
+        }
+        if (!is_array($existingImages)) {
+            $existingImages = [];
+        }
         $newImages = [];
 
         if ($request->hasFile('images')) {
@@ -298,7 +302,7 @@ public function edit($id)
         }
 
         // Merge existing and new images
-        $crop->images = json_encode(array_merge($existingImages, $newImages));
+        $crop->images = array_merge($existingImages, $newImages);
 
         $crop->save();
 
@@ -312,29 +316,54 @@ public function edit($id)
      */
     public function destroy(string $id)
     {
-         $crop = Crop::findOrFail($id);
-
-        // Delete images
-        if ($crop->images) {
-            foreach (json_decode($crop->images) as $img) {
-                if (\Storage::exists($img)) {
-                    \Storage::delete($img);
-                }
-            }
-        }
-
-        // Delete PDFs
-        if ($crop->pdf_en && \Storage::exists($crop->pdf_en)) {
-            \Storage::delete($crop->pdf_en);
-        }
-        if ($crop->pdf_hi && \Storage::exists($crop->pdf_hi)) {
-            \Storage::delete($crop->pdf_hi);
-        }
-
-        // Delete database record
-        $crop->delete();
+        $crop = Crop::findOrFail($id);
+        $crop->is_active = false;
+        $crop->save();
 
         return redirect()->route('contract_farming.crops.index')
-            ->with('success', 'Crop deleted successfully.');
+            ->with('success', 'Crop archived successfully.');
+    }
+
+    public function restore(string $id)
+    {
+        $crop = Crop::findOrFail($id);
+        $crop->is_active = true;
+        $maxDisplayOrder = Crop::active()->max('display_order');
+        $crop->display_order = $maxDisplayOrder === null ? 0 : $maxDisplayOrder + 1;
+        $crop->save();
+
+        return redirect()->route('contract_farming.crops.index', ['archived' => 1])
+            ->with('success', 'Crop restored successfully.');
+    }
+
+    public function reorder(Request $request)
+    {
+        $validated = $request->validate([
+            'crop_ids' => 'required|array|min:1',
+            'crop_ids.*' => 'required|integer|distinct|exists:crops,id',
+        ]);
+
+        $requestedIds = array_map('intval', $validated['crop_ids']);
+        $activeIds = Crop::active()->ordered()->pluck('id')->map(fn ($id) => (int) $id)->all();
+        $requestedSet = $requestedIds;
+        $activeSet = $activeIds;
+        sort($requestedSet);
+        sort($activeSet);
+
+        if ($requestedSet !== $activeSet) {
+            return response()->json([
+                'message' => 'The crop list changed. Refresh the page and try again.',
+            ], 422);
         }
+
+        DB::transaction(function () use ($requestedIds) {
+            foreach ($requestedIds as $position => $id) {
+                Crop::query()->whereKey($id)->where('is_active', true)->update([
+                    'display_order' => $position,
+                ]);
+            }
+        });
+
+        return response()->json(['message' => 'Crop order saved.']);
+    }
 }

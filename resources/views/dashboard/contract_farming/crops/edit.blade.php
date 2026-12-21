@@ -108,10 +108,19 @@
                     <label for="images">Crop Images (optional)</label>
                     <input type="file" name="images[]" id="images" class="form-input w-full" multiple accept="image/*">
 
-                    @if ($crop->images)
+                    @php
+                        $cropImages = is_array($crop->images)
+                            ? $crop->images
+                            : (json_decode($crop->images ?? '[]', true) ?: []);
+                        if (is_string($cropImages)) {
+                            $cropImages = json_decode($cropImages, true) ?: [];
+                        }
+                    @endphp
+
+                    @if ($cropImages)
                         <p class="text-sm text-gray-600 mt-2">Existing Images:</p>
                         <div class="flex flex-wrap gap-2 mt-1" id="existing-images">
-                            @foreach (json_decode($crop->images) as $img)
+                            @foreach ($cropImages as $img)
                                 <div class="relative w-24 h-24 border rounded overflow-hidden">
                                     <img src="{{ asset('storage/' . $img) }}" class="object-cover w-full h-full">
                                     <button type="button" class="absolute top-0 right-0 bg-red-600 text-white text-xs w-6 h-6 rounded-full"

@@ -20,7 +20,8 @@ class PageController extends Controller
 
     public function contract()
     {
-        $datas = Crop::query()->orderBy('name')->get();
+        $allCrops = Crop::query()->ordered()->get();
+        $datas = $allCrops->filter(fn (Crop $crop) => $crop->is_active)->values();
 
         $fallbackCrops = [
             'Akarkara' => 'client-assets/crop-roots.jpg',
@@ -54,7 +55,7 @@ class PageController extends Controller
             'Tulsi' => ['MkzQ2AvpmBSDIskBUx1ofbQoc6bjZuZ04F9jvLBN.pdf', 'lQGPYWfbpxC3m2QMq6iln4BMBbRMGZKTerE9oTNR.pdf'],
             'Yellow Shatavari' => ['AAiC4IbpFytZUUw0ZAL0hIz1zLYwEBWejAPYpUHk.pdf', 'qQB8E9QIva0nZ0Cv9PzS4V3BTJv4jaFbgyvO5Ht2.pdf'],
         ];
-        $existingCropNames = $datas->map(fn (Crop $crop) => mb_strtolower(trim($crop->name)))->all();
+        $existingCropNames = $allCrops->map(fn (Crop $crop) => mb_strtolower(trim($crop->name)))->all();
 
         foreach ($fallbackCrops as $name => $image) {
             if (in_array(mb_strtolower($name), $existingCropNames, true)) {
@@ -81,8 +82,6 @@ class PageController extends Controller
                     : asset('images/' . ($crop->name === 'Tulsi' ? 'tulsi.webp' : 'client-assets/crop-herb.jpg')));
             }
         });
-        $datas = $datas->sortBy('name')->values();
-
         $galleryItems = GalleryItem::query()->where('is_published', true)->orderBy('sort_order')->orderByDesc('id')->take(12)->get();
         $newsPosts = BlogPost::query()->where('is_published', true)->orderByDesc('published_at')->orderByDesc('id')->take(3)->get();
 
@@ -91,8 +90,9 @@ class PageController extends Controller
 
     public function tradingExport()
     {
-        $crops = Crop::query()->orderBy('name')->get();
+        $crops = Crop::query()->active()->ordered()->get();
+        $hasManagedCrops = Crop::exists();
 
-        return view('pages.trading-and-export', compact('crops'));
+        return view('pages.trading-and-export', compact('crops', 'hasManagedCrops'));
     }
 }

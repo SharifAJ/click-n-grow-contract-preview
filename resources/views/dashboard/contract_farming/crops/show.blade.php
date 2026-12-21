@@ -25,7 +25,15 @@
                     <tr>
                         <th class="border p-2 w-1/4 text-left font-medium">Sowing Months</th>
                         <td class="border p-2 text-left">
-                            {{ implode(', ', is_array($crop->sowing_months) ? $crop->sowing_months : json_decode($crop->sowing_months, true) ?? []) ?: 'N/A' }}
+                            @php
+                                $sowingMonths = is_array($crop->sowing_months)
+                                    ? $crop->sowing_months
+                                    : (json_decode($crop->sowing_months ?? '[]', true) ?: []);
+                                if (is_string($sowingMonths)) {
+                                    $sowingMonths = json_decode($sowingMonths, true) ?: [];
+                                }
+                            @endphp
+                            {{ implode(', ', is_array($sowingMonths) ? $sowingMonths : []) ?: 'N/A' }}
                         </td>
                     </tr>
                     <tr>
@@ -55,8 +63,16 @@
             <div>
                 <h4 class="font-semibold mb-2">Crop Images</h4>
                 <div class="flex gap-4 flex-wrap">
-                    @if($crop->images)
-                        @foreach(json_decode($crop->images) as $image)
+                    @php
+                        $cropImages = is_array($crop->images)
+                            ? $crop->images
+                            : (json_decode($crop->images ?? '[]', true) ?: []);
+                        if (is_string($cropImages)) {
+                            $cropImages = json_decode($cropImages, true) ?: [];
+                        }
+                    @endphp
+                    @if($cropImages)
+                        @foreach($cropImages as $image)
                             <img src="{{ asset('storage/' . $image) }}" class="w-40 h-32 object-cover rounded border" />
                         @endforeach
                     @else

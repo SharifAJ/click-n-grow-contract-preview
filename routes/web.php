@@ -230,6 +230,9 @@ Route::prefix('contract-farming')->middleware('auth:admin')->group(function () {
     Route::get('/reports', [ContractFarmingController::class, 'reports'])->name('contract_farming.reports');
 
     // Crop resource routes
+    Route::patch('crops/order', [CropController::class, 'reorder'])->name('contract_farming.crops.reorder');
+    Route::patch('crops/{id}/restore', [CropController::class, 'restore'])->name('contract_farming.crops.restore');
+
     Route::resource('crops', CropController::class)
         ->names([
             'index'   => 'contract_farming.crops.index',
