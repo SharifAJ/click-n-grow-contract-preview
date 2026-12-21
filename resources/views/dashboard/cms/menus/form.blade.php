@@ -26,6 +26,8 @@
                         <option value="">Do not display on the website</option>
                         <option value="header" @selected(old('location', $menu->location) === 'header')>Header navigation</option>
                         <option value="footer" @selected(old('location', $menu->location) === 'footer')>Footer quick links</option>
+                        <option value="footer_services" @selected(old('location', $menu->location) === 'footer_services')>Footer services</option>
+                        <option value="footer_legal" @selected(old('location', $menu->location) === 'footer_legal')>Footer policies and legal links</option>
                     </select>
                     @error('location')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>

@@ -266,22 +266,43 @@
                                 </ul>
                             </section>
                         @endif
-                        <section class="click-grow-footer__col click-grow-footer__col--card">
-                            <h3>@cmsText('global.footer_services_title')</h3>
-                            <ul>
-                                <li><a href="@cmsText('global.footer_service_1_url')">@cmsText('global.footer_service_1_label')</a></li>
-                                <li><a href="@cmsText('global.footer_service_2_url')">@cmsText('global.footer_service_2_label')</a></li>
-                                <li><a href="@cmsText('global.footer_service_3_url')">@cmsText('global.footer_service_3_label')</a></li>
-                                <li><a href="@cmsText('global.footer_service_4_url')">@cmsText('global.footer_service_4_label')</a></li>
-                                <li><a href="@cmsText('global.footer_service_5_url')" class="font-semibold"><i class="fas fa-magnifying-glass mr-1.5" aria-hidden="true"></i>@cmsText('global.footer_service_5_label')</a></li>
-                            </ul>
-                        </section>
+                        @if (!$footerServicesMenuConfigured || $footerServicesMenuItems->isNotEmpty())
+                            <section class="click-grow-footer__col click-grow-footer__col--card">
+                                <h3>@cmsText('global.footer_services_title')</h3>
+                                <ul>
+                                    @if ($footerServicesMenuConfigured)
+                                        <x-cms-menu :items="$footerServicesMenuItems" variant="footer" />
+                                    @else
+                                        <li><a href="@cmsText('global.footer_service_1_url')">@cmsText('global.footer_service_1_label')</a></li>
+                                        <li><a href="@cmsText('global.footer_service_2_url')">@cmsText('global.footer_service_2_label')</a></li>
+                                        <li><a href="@cmsText('global.footer_service_3_url')">@cmsText('global.footer_service_3_label')</a></li>
+                                        <li><a href="@cmsText('global.footer_service_4_url')">@cmsText('global.footer_service_4_label')</a></li>
+                                        <li><a href="@cmsText('global.footer_service_5_url')" class="font-semibold"><i class="fas fa-magnifying-glass mr-1.5" aria-hidden="true"></i>@cmsText('global.footer_service_5_label')</a></li>
+                                        <li><a href="@cmsText('global.footer_service_6_url')">@cmsText('global.footer_service_6_label')</a></li>
+                                    @endif
+                                </ul>
+                            </section>
+                        @endif
                     </div>
                     <div class="click-grow-footer__brands">
                         <img src="@cmsAsset('global.footer_brand_image')" alt="Click-N-Grow, KisanZone, KisanSAT" loading="lazy">
+                        <a class="click-grow-footer__brand-link click-grow-footer__brand-link--ekisanzone"
+                            href="@cmsText('global.footer_ekisanzone_url')" target="_blank" rel="noopener noreferrer"
+                            aria-label="Visit eKisanZone"></a>
+                        <a class="click-grow-footer__brand-link click-grow-footer__brand-link--kisansat"
+                            href="@cmsText('global.footer_kisansat_url')" target="_blank" rel="noopener noreferrer"
+                            aria-label="Visit KisanSAT"></a>
                     </div>
                 </div>
-                <div class="click-grow-footer__copyright relative z-10">&copy; {{ date('Y') }} @cmsText('global.footer_copyright') <span aria-hidden="true">|</span> <a href="{{ route('privacy-policy') }}">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="{{ route('terms-and-conditions') }}">Terms &amp; Conditions</a></div>
+                <div class="click-grow-footer__copyright relative z-10">
+                    &copy; {{ date('Y') }} @cmsText('global.footer_copyright')
+                    @if ($footerLegalMenuConfigured)
+                        <x-cms-menu :items="$footerLegalMenuItems" variant="footer-inline" />
+                    @else
+                        <span aria-hidden="true">|</span> <a href="{{ route('privacy-policy') }}">Privacy Policy</a>
+                        <span aria-hidden="true">|</span> <a href="{{ route('terms-and-conditions') }}">Terms &amp; Conditions</a>
+                    @endif
+                </div>
             </footer>
 
 
@@ -351,6 +372,27 @@
 
 
 
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+			const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+			const sections = document.querySelectorAll("main > section, main > div > section");
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add("is-visible");
+						observer.unobserve(entry.target);
+					}
+				});
+			}, { threshold: 0.01, rootMargin: "0px 0px -24px 0px" });
+
+			sections.forEach((section) => {
+				section.classList.add("site-reveal");
+				observer.observe(section);
+			});
+		});
+	</script>
 	<script>
 		// CounterUp2 initialization
 		document.addEventListener("DOMContentLoaded", () => {

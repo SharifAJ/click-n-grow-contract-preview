@@ -15,6 +15,11 @@
                 </ul>
             @endif
         </li>
+    @elseif ($variant === 'footer-inline')
+        @if (!$loop->first)<span aria-hidden="true">|</span>@endif
+        <a href="{{ $item->url }}" target="{{ $item->target }}" @if ($item->target === '_blank') rel="noopener noreferrer" @endif>
+            {{ $item->title }}
+        </a>
     @elseif ($variant === 'mobile')
         <li>
             @if ($children->isNotEmpty())

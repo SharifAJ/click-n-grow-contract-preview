@@ -79,7 +79,7 @@ class CmsMenuController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'location' => ['nullable', 'string', Rule::in(['header', 'footer']), $locationRule],
+            'location' => ['nullable', 'string', Rule::in(['header', 'footer', 'footer_services', 'footer_legal']), $locationRule],
             'items' => ['nullable', 'array', 'max:80'],
             'items.*.id' => ['nullable', 'integer'],
             'items.*.title' => ['required', 'string', 'max:120'],

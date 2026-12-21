@@ -24,24 +24,26 @@
         <p class="contract-home-hero__note" aria-label="Sustainable farming, healthier tomorrow">
             {!! nl2br(e(app(\App\Support\CmsPageContent::class)->value('contract.hero_note'))) !!}
         </p>
-        <div class="contract-home-hero__stats" aria-label="Click-N-Grow at a glance">
-            <div class="contract-home-hero__stat">
-                <span class="contract-home-hero__icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
-                <span><strong>@cmsText('contract.stat_farmers')</strong><small>@cmsText('contract.stat_farmers_label')</small></span>
+        @if (request()->routeIs('home'))
+            <div class="contract-home-hero__stats" aria-label="Click-N-Grow at a glance">
+                <div class="contract-home-hero__stat">
+                    <span class="contract-home-hero__icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
+                    <span><strong>@cmsText('contract.stat_farmers')</strong><small>@cmsText('contract.stat_farmers_label')</small></span>
+                </div>
+                <div class="contract-home-hero__stat">
+                    <span class="contract-home-hero__icon"><i class="fas fa-seedling" aria-hidden="true"></i></span>
+                    <span><strong>@cmsText('contract.stat_acres')</strong><small>@cmsText('contract.stat_acres_label')</small></span>
+                </div>
+                <div class="contract-home-hero__stat">
+                    <span class="contract-home-hero__icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
+                    <span><strong>@cmsText('contract.stat_states')</strong><small>@cmsText('contract.stat_states_label')</small></span>
+                </div>
+                <div class="contract-home-hero__stat">
+                    <span class="contract-home-hero__icon"><i class="fas fa-leaf" aria-hidden="true"></i></span>
+                    <span><strong>@cmsText('contract.stat_crops')</strong><small>@cmsText('contract.stat_crops_label')</small></span>
+                </div>
             </div>
-            <div class="contract-home-hero__stat">
-                <span class="contract-home-hero__icon"><i class="fas fa-seedling" aria-hidden="true"></i></span>
-                <span><strong>@cmsText('contract.stat_acres')</strong><small>@cmsText('contract.stat_acres_label')</small></span>
-            </div>
-            <div class="contract-home-hero__stat">
-                <span class="contract-home-hero__icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
-                <span><strong>@cmsText('contract.stat_states')</strong><small>@cmsText('contract.stat_states_label')</small></span>
-            </div>
-            <div class="contract-home-hero__stat">
-                <span class="contract-home-hero__icon"><i class="fas fa-leaf" aria-hidden="true"></i></span>
-                <span><strong>@cmsText('contract.stat_crops')</strong><small>@cmsText('contract.stat_crops_label')</small></span>
-            </div>
-        </div>
+        @endif
     </section>
     @endcmsVisible
 
@@ -330,7 +332,7 @@
             }
 
             .india-presence-section__header {
-                margin: 0 0 20px;
+                margin: 0;
             }
 
             .india-presence-section__header h2 {
@@ -568,39 +570,6 @@
                     <p class="india-presence-section__description">@cmsText('contract.india_description')</p>
                 </div>
 
-                <div class="india-presence-section__stats" aria-label="Company presence statistics">
-                    <div class="india-presence-stat">
-                        <span class="india-presence-stat__icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
-                        <div class="india-presence-stat__value">
-                            <strong>@cmsText('contract.stat_farmers')</strong>
-                            <small>@cmsText('contract.stat_farmers_label')</small>
-                        </div>
-                    </div>
-
-                    <div class="india-presence-stat">
-                        <span class="india-presence-stat__icon"><i class="fas fa-seedling" aria-hidden="true"></i></span>
-                        <div class="india-presence-stat__value">
-                            <strong>@cmsText('contract.stat_acres')</strong>
-                            <small>@cmsText('contract.stat_acres_label')</small>
-                        </div>
-                    </div>
-
-                    <div class="india-presence-stat">
-                        <span class="india-presence-stat__icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
-                        <div class="india-presence-stat__value">
-                            <strong>@cmsText('contract.stat_states')</strong>
-                            <small>@cmsText('contract.stat_states_label')</small>
-                        </div>
-                    </div>
-
-                    <div class="india-presence-stat">
-                        <span class="india-presence-stat__icon"><i class="fas fa-leaf" aria-hidden="true"></i></span>
-                        <div class="india-presence-stat__value">
-                            <strong>@cmsText('contract.stat_crops')</strong>
-                            <small>@cmsText('contract.stat_crops_label')</small>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <aside class="india-presence-section__callout" aria-label="Expanding herbal farming opportunities across India">
@@ -923,7 +892,7 @@
                     {
                         id: 2,
                         question: 'What is the minimum land requirement?',
-                        answer: 'Click-N-Grow Agroventures offers cultivation of 14+ medicinal and herbal crops. Based on the crop, land requirements are categorized as follows:\n\nMinimum 1 Acre: Yellow Shatavari, Stevia, Safed Musli, Pippali, Kali Haldi, Sarpagandha\nMinimum 5 Acres: Ashwagandha, Moringa, Tulsi, Kalmegh, Akarkara, Chia, Quinoa, Amla'
+                        answer: 'Click-N-Grow Agroventures offers cultivation of a range of medicinal and herbal crops. Based on the crop, land requirements are categorized as follows:\n\nMinimum 1 Acre: Yellow Shatavari, Stevia, Safed Musli, Pippali, Kali Haldi, Sarpagandha\nMinimum 5 Acres: Ashwagandha, Moringa, Tulsi, Kalmegh, Akarkara, Chia, Quinoa, Amla'
                     },
                     {
                         id: 3,

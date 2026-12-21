@@ -1980,6 +1980,158 @@ table tbody tr td {
     .about-investors__stats { grid-template-columns: minmax(0, 1fr); }
 }
 
+.infrastructure-page {
+    width: min(100% - 48px, 1200px);
+    margin: 0 auto;
+    padding: clamp(52px, 8vw, 96px) 0;
+}
+
+.infrastructure-page__intro {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.infrastructure-page__eyebrow {
+    margin: 0 0 10px;
+    color: #438c48;
+    font-size: 13px;
+    font-weight: 850;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.infrastructure-page__intro h1 {
+    margin: 0 0 14px;
+    color: #173a27;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 900;
+    line-height: 1.08;
+}
+
+.infrastructure-page__intro > p:last-child {
+    margin: 0;
+    color: #5b6b5e;
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.65;
+}
+
+.infrastructure-page__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.infrastructure-card {
+    min-width: 0;
+    padding: 28px 24px;
+    border: 1px solid #e3ebe0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(31, 62, 35, .06);
+}
+
+.infrastructure-card__icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+    place-items: center;
+    border-radius: 14px;
+    background: #edf5e9;
+    color: #3f842e;
+    font-size: 23px;
+}
+
+.infrastructure-card h2 {
+    margin: 0 0 10px;
+    color: #1d3828;
+    font-size: 19px;
+    font-weight: 850;
+    line-height: 1.3;
+}
+
+.infrastructure-card p {
+    margin: 0;
+    color: #647166;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.click-grow-footer__brands {
+    position: relative;
+    max-width: 680px;
+}
+
+.click-grow-footer__brand-link {
+    position: absolute;
+    top: 14%;
+    bottom: 14%;
+    display: block;
+    border-radius: 8px;
+}
+
+.click-grow-footer__brand-link--ekisanzone {
+    left: 37%;
+    width: 42%;
+}
+
+.click-grow-footer__brand-link--kisansat {
+    right: 0;
+    width: 21%;
+}
+
+.click-grow-footer__brand-link:focus-visible {
+    outline: 3px solid #047857;
+    outline-offset: -4px;
+}
+
+@media (max-width: 900px) {
+    .infrastructure-page__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .infrastructure-page { width: min(100% - 32px, 520px); }
+    .infrastructure-page__intro { margin-bottom: 28px; }
+    .infrastructure-page__grid { gap: 14px; }
+    .infrastructure-card { padding: 22px 18px; }
+    .click-grow-footer__brands { max-width: 360px; }
+    .click-grow-footer__brands img { max-width: 100%; }
+}
+
+@media (max-width: 440px) {
+    .infrastructure-page__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 450ms ease, transform 450ms cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .site-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .infrastructure-card,
+    .trading-export-highlight,
+    .contract-home-hero__button {
+        transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .infrastructure-card:hover,
+    .trading-export-highlight:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(31, 62, 35, .1);
+    }
+
+    .contract-home-hero__button:hover {
+        transform: translateY(-2px);
+    }
+}
+
 /* Click-N-Grow Golden Sunrise Footer */
 .click-grow-footer {
     position: relative;

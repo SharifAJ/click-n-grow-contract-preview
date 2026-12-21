@@ -236,7 +236,7 @@
                             <i class="fas fa-leaf" aria-hidden="true"></i>
                             <span>
                                 <strong>Wide Range of Herbal Crops</strong>
-                                14+ medicinal and aromatic plants
+                                A broad selection of medicinal and aromatic plants
                             </span>
                         </li>
                         <li>

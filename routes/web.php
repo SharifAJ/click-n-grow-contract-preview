@@ -58,6 +58,7 @@ Route::get('change-language/{lang}', function ($lang) {
     return redirect()->back();
 })->name('change.language');
 
+Route::view('/our-infrastructure', 'pages.infrastructure')->name('infrastructure');
 
 // Admin dashboard route (protected by auth:admin middleware)
 Route::middleware(['auth:admin'])->group(function () {

@@ -50,7 +50,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('layouts.guest', function ($view) {
             $menus = CmsMenu::query()
-                ->whereIn('location', ['header', 'footer'])
+                ->whereIn('location', ['header', 'footer', 'footer_services', 'footer_legal'])
                 ->with(['rootItems.children' => function ($query) {
                     $query->visible()->orderBy('sort_order')->orderBy('id');
                 }])
@@ -59,8 +59,12 @@ class AppServiceProvider extends ServiceProvider
 
             $view->with('headerMenuItems', $menus->get('header')?->rootItems ?? collect());
             $view->with('footerMenuItems', $menus->get('footer')?->rootItems ?? collect());
+            $view->with('footerServicesMenuItems', $menus->get('footer_services')?->rootItems ?? collect());
+            $view->with('footerLegalMenuItems', $menus->get('footer_legal')?->rootItems ?? collect());
             $view->with('headerMenuConfigured', $menus->has('header'));
             $view->with('footerMenuConfigured', $menus->has('footer'));
+            $view->with('footerServicesMenuConfigured', $menus->has('footer_services'));
+            $view->with('footerLegalMenuConfigured', $menus->has('footer_legal'));
         });
 
         /* // Custom route binding for 'farmId' that only resolves a Farm model if it belongs to the authenticated user, else throows error 404
