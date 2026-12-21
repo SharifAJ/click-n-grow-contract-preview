@@ -1,15 +1,12 @@
 <x-guest-layout brand="click-n-grow">
     <section class="trading-export-hero trading-enquiry-hero" aria-labelledby="trading-enquiry-title">
-        <img class="trading-export-hero__image" src="{{ asset('images/crop.png') }}"
+        <img class="trading-export-hero__image" src="@cmsAsset('trading_enquiry.hero_image')"
             alt="Herbal crops and raw materials" fetchpriority="high">
         <div class="trading-export-hero__wash" aria-hidden="true"></div>
         <div class="trading-export-hero__content">
-            <p class="trading-export-hero__eyebrow">Trading &amp; Export</p>
-            <h1 class="trading-export-hero__title" id="trading-enquiry-title">Trade Inquiry Form</h1>
-            <p class="trading-export-hero__description">
-                Tell us about your raw material requirements or partnership opportunity. Share your details below
-                and our team will get in touch with you.
-            </p>
+            <p class="trading-export-hero__eyebrow">@cmsText('trading_enquiry.hero_eyebrow')</p>
+            <h1 class="trading-export-hero__title" id="trading-enquiry-title">@cmsText('trading_enquiry.page_title')</h1>
+            <p class="trading-export-hero__description">@cmsText('trading_enquiry.page_intro')</p>
         </div>
     </section>
 
@@ -19,36 +16,36 @@
                 <span class="trading-export-highlight__icon" aria-hidden="true">
                     <i class="fas fa-leaf"></i>
                 </span>
-                <h2 class="trading-export-highlight__title">Wide Range of Herbal Crops</h2>
+                <h2 class="trading-export-highlight__title">@cmsText('trading.highlight_1_title')</h2>
                 <p class="trading-export-highlight__description">
-                    14+ herbal crops sourced from our farmer network.
+                    @cmsText('trading.highlight_1_description')
                 </p>
             </article>
             <article class="trading-export-highlight">
                 <span class="trading-export-highlight__icon" aria-hidden="true">
                     <i class="fas fa-certificate"></i>
                 </span>
-                <h2 class="trading-export-highlight__title">Reliable Quality</h2>
+                <h2 class="trading-export-highlight__title">@cmsText('trading.highlight_2_title')</h2>
                 <p class="trading-export-highlight__description">
-                    Quality checked and processed as per industry standards.
+                    @cmsText('trading.highlight_2_description')
                 </p>
             </article>
             <article class="trading-export-highlight">
                 <span class="trading-export-highlight__icon" aria-hidden="true">
                     <i class="fas fa-truck"></i>
                 </span>
-                <h2 class="trading-export-highlight__title">Consistent Supply</h2>
+                <h2 class="trading-export-highlight__title">@cmsText('trading.highlight_3_title')</h2>
                 <p class="trading-export-highlight__description">
-                    Scalable supply from 500+ farmers across 10+ states.
+                    @cmsText('trading.highlight_3_description')
                 </p>
             </article>
             <article class="trading-export-highlight">
                 <span class="trading-export-highlight__icon" aria-hidden="true">
                     <i class="fas fa-globe"></i>
                 </span>
-                <h2 class="trading-export-highlight__title">Domestic &amp; Global Reach</h2>
+                <h2 class="trading-export-highlight__title">@cmsText('trading.highlight_4_title')</h2>
                 <p class="trading-export-highlight__description">
-                    Supplying to leading herbal companies in India and international markets.
+                    @cmsText('trading.highlight_4_description')
                 </p>
             </article>
         </div>

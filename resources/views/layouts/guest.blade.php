@@ -3,13 +3,14 @@
 @php
 	$routeName = request()->route()?->getName() ?? '';
 	$seo = config("seo.routes.{$routeName}", config('seo.default'));
+	$cmsContent = app(\App\Support\CmsPageContent::class);
 	if ($routeName === 'services.show') {
 		$seo = config('seo.services.' . request()->route('service'), config('seo.routes.services.show', config('seo.default')));
 	}
-	$seoTitle = $title ?: ($post->title ?? $seo['title']);
-	$seoDescription = $description ?: (isset($post)
+	$seoTitle = $title ?: ($cmsContent->meta('meta_title') ?: ($post->title ?? $seo['title']));
+	$seoDescription = $description ?: ($cmsContent->meta('meta_description') ?: (isset($post)
 		? ($post->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($post->content), 155))
-		: $seo['description']);
+		: $seo['description']));
 	$seoCanonical = url()->current();
 	$seoRobots = $seo['robots'] ?? 'index, follow';
 	$seoImageUrl = $seoImage ?: (isset($post) && $post->thumbnail_path ? asset('storage/' . $post->thumbnail_path) : asset('images/click-n-grow-logo.png'));
@@ -98,7 +99,7 @@
 
 					<a class="text-xl font-bold" href="{{ route('home') }}">
 						@if ($usesClickNGrowBrand)
-										<img class="h-auto max-h-14 w-36 object-contain" src="{{ asset('images/click-n-grow-logo.png') }}" alt="Click-N-Grow Agroventures">
+										<img class="h-auto max-h-14 w-36 object-contain" src="@cmsAsset('global.header_logo')" alt="Click-N-Grow Agroventures">
 						@elseif (!empty($setting->application_logo) && file_exists(public_path('storage/' . $setting->application_logo)))
 										<img class="h-auto max-h-14 w-36 object-contain" src="{{ asset('storage/' . $setting->application_logo) }}" alt="KisanSAT Logo">
 						@else
@@ -220,35 +221,35 @@
 			<main>
 				{{ $slot }}
 			</main>
-            <footer class="click-grow-footer relative isolate flex flex-col overflow-hidden text-[#173a27]" style="--footer-bg: url('{{ asset('images/client-assets/golden-sunrise-backdrop.png') }}');">
+            <footer class="click-grow-footer relative isolate flex flex-col overflow-hidden text-[#173a27]" style="--footer-bg: url('{{ app(\App\Support\CmsPageContent::class)->asset('global.footer_background_image') }}');">
                 <div class="click-grow-footer__container relative z-10 flex flex-1 flex-col">
                     <section class="click-grow-footer__cta">
-                        <h2>Ready to Grow a Healthier, Greener Tomorrow?</h2>
-                        <p>Partner with Click-N-Grow and be a part of India's herbal farming journey.</p>
-                        <a class="click-grow-footer__whatsapp" href="https://wa.me/917775008660?text=Namaste%20Click-N-Grow%20Team!%20I%20am%20interested%20in%20your%20Medicinal%20Plant%20Contract%20Farming%20Program.%20Please%20share%20details%20about%20crop%20selection%2C%20minimum%20land%20requirements%2C%20cultivation%20support%2C%20and%20buyback%20arrangements." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Chat with us on WhatsApp</a>
+                        <h2>@cmsText('global.footer_cta_title')</h2>
+                        <p>@cmsText('global.footer_cta_description')</p>
+                        <a class="click-grow-footer__whatsapp" href="https://wa.me/{{ preg_replace('/[^0-9]/', '', app(\App\Support\CmsPageContent::class)->value('global.footer_phone_1')) }}?text={{ rawurlencode(app(\App\Support\CmsPageContent::class)->value('global.footer_whatsapp_message')) }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> @cmsText('global.footer_whatsapp_label')</a>
                         <div class="click-grow-footer__socials" aria-label="Click-N-Grow social media">
-                            <a href="https://www.facebook.com/FarmTradecom" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                            <a href="https://www.linkedin.com/company/89865876/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                            <a href="https://www.instagram.com/herbal_contract_farming?dlrf=MXZzY2FhYmx6c2lyeA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="https://www.youtube.com/@ClickNGrowAgro" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="{{ app(\App\Support\CmsPageContent::class)->value('global.footer_facebook_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="{{ app(\App\Support\CmsPageContent::class)->value('global.footer_linkedin_url') }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="{{ app(\App\Support\CmsPageContent::class)->value('global.footer_instagram_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="{{ app(\App\Support\CmsPageContent::class)->value('global.footer_youtube_url') }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                         </div>
                     </section>
                     <div class="click-grow-footer__divider" aria-hidden="true"></div>
                     <div class="click-grow-footer__columns">
                         <section class="click-grow-footer__col click-grow-footer__col--card">
-                            <h3>Contact Us</h3>
+                            <h3>@cmsText('global.footer_contact_title')</h3>
                             <ul>
-                                <li class="click-grow-footer__contact-item"><i class="fas fa-location-dot" aria-hidden="true"></i><span>C/17-18, 1st Floor, Dakshata Nagar Vyapar Sankul, Opp. New SP Office, Sindhi Camp Chowk, Mangrulpir Road, Akola, Maharashtra - 444001</span></li>
-                                <li class="click-grow-footer__contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+917775008660">+91 77750 08660</a></li>
-                                <li class="click-grow-footer__contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+917028301210">+91 70283 01210</a></li>
-                                <li class="click-grow-footer__contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+919096338660">+91 90963 38660</a></li>
-                                <li class="click-grow-footer__contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a class="break-all" href="mailto:info.clickngrow@gmail.com">info.clickngrow@gmail.com</a></li>
-                                <li class="click-grow-footer__contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a class="break-all" href="mailto:info@ekisanzone.com">info@ekisanzone.com</a></li>
+                                <li class="click-grow-footer__contact-item"><i class="fas fa-location-dot" aria-hidden="true"></i><span>@cmsText('global.footer_address')</span></li>
+                                <li class="click-grow-footer__contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', app(\App\Support\CmsPageContent::class)->value('global.footer_phone_1')) }}">@cmsText('global.footer_phone_1')</a></li>
+                                <li class="click-grow-footer__contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', app(\App\Support\CmsPageContent::class)->value('global.footer_phone_2')) }}">@cmsText('global.footer_phone_2')</a></li>
+                                <li class="click-grow-footer__contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', app(\App\Support\CmsPageContent::class)->value('global.footer_phone_3')) }}">@cmsText('global.footer_phone_3')</a></li>
+                                <li class="click-grow-footer__contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a class="break-all" href="mailto:{{ app(\App\Support\CmsPageContent::class)->value('global.footer_email_1') }}">@cmsText('global.footer_email_1')</a></li>
+                                <li class="click-grow-footer__contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a class="break-all" href="mailto:{{ app(\App\Support\CmsPageContent::class)->value('global.footer_email_2') }}">@cmsText('global.footer_email_2')</a></li>
                             </ul>
                         </section>
                         @if (!$footerMenuConfigured || $footerMenuItems->isNotEmpty())
                             <section class="click-grow-footer__col click-grow-footer__col--card">
-                                <h3>Quick Links</h3>
+                                <h3>@cmsText('global.footer_quick_links_title')</h3>
                                 <ul>
                                     @if ($footerMenuConfigured)
                                         <x-cms-menu :items="$footerMenuItems" variant="footer" />
@@ -266,28 +267,29 @@
                             </section>
                         @endif
                         <section class="click-grow-footer__col click-grow-footer__col--card">
-                            <h3>Our Services</h3>
+                            <h3>@cmsText('global.footer_services_title')</h3>
                             <ul>
-                                <li><a href="{{ route('contract') }}">Contract Farming</a></li>
-                                <li><a href="{{ route('contract') }}#contract-crops">Crops Available for Contract Farming</a></li>
-                                <li><a href="{{ route('trading-export') }}">Trading &amp; Export</a></li>
-                                <li><a href="{{ route('trading-export') }}">Third Party Manufacturing</a></li>
-                                <li><a href="{{ route('contract') }}" class="font-semibold"><i class="fas fa-magnifying-glass mr-1.5" aria-hidden="true"></i>See All Services</a></li>
+                                <li><a href="@cmsText('global.footer_service_1_url')">@cmsText('global.footer_service_1_label')</a></li>
+                                <li><a href="@cmsText('global.footer_service_2_url')">@cmsText('global.footer_service_2_label')</a></li>
+                                <li><a href="@cmsText('global.footer_service_3_url')">@cmsText('global.footer_service_3_label')</a></li>
+                                <li><a href="@cmsText('global.footer_service_4_url')">@cmsText('global.footer_service_4_label')</a></li>
+                                <li><a href="@cmsText('global.footer_service_5_url')" class="font-semibold"><i class="fas fa-magnifying-glass mr-1.5" aria-hidden="true"></i>@cmsText('global.footer_service_5_label')</a></li>
                             </ul>
                         </section>
                     </div>
                     <div class="click-grow-footer__brands">
-                        <img src="{{ asset('images/client-assets/footer-brand-logos.png') }}" alt="Click-N-Grow, KisanZone, KisanSAT" loading="lazy">
+                        <img src="@cmsAsset('global.footer_brand_image')" alt="Click-N-Grow, KisanZone, KisanSAT" loading="lazy">
                     </div>
                 </div>
-                <div class="click-grow-footer__copyright relative z-10">&copy; 2026 Click-N-Grow Agroventures Pvt. Ltd. All rights reserved. <span aria-hidden="true">|</span> <a href="{{ route('privacy-policy') }}">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="{{ route('terms-and-conditions') }}">Terms &amp; Conditions</a></div>
+                <div class="click-grow-footer__copyright relative z-10">&copy; {{ date('Y') }} @cmsText('global.footer_copyright') <span aria-hidden="true">|</span> <a href="{{ route('privacy-policy') }}">Privacy Policy</a> <span aria-hidden="true">|</span> <a href="{{ route('terms-and-conditions') }}">Terms &amp; Conditions</a></div>
             </footer>
 
 
 
 		</div>
-		<x-whats-app-button phoneNumber="917775008660"
-			message="Namaste Click-N-Grow Team! I am interested in your Medicinal Plant Contract Farming Program. Please share details about crop selection, minimum land requirements, cultivation support, and buyback arrangements." />
+		<x-whats-app-button
+			:phoneNumber="preg_replace('/[^0-9]/', '', app(\App\Support\CmsPageContent::class)->value('global.footer_phone_1'))"
+			:message="app(\App\Support\CmsPageContent::class)->value('global.footer_whatsapp_message')" />
 
 		<div class="drawer-side z-50">
 			<label class="drawer-overlay" for="custom-mobile-menu-drawer" aria-label="close sidebar"></label>

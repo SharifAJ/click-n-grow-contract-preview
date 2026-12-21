@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\CmsPage;
+use App\Support\CmsPageContent;
 use Closure;
 use Illuminate\Http\Request;
 
@@ -31,6 +32,10 @@ class CmsPageOverride
         $path = $requestPath === '' ? '/' : '/' . $requestPath;
         $page = CmsPage::query()->published()->where('path', $path)->first();
 
-        return $page ? response()->view('cms.pages.show', compact('page')) : $next($request);
+        if ($page && !CmsPageContent::templateForPath($path) && !empty($page->sections)) {
+            return response()->view('cms.pages.show', compact('page'));
+        }
+
+        return $next($request);
     }
 }

@@ -9,6 +9,7 @@ use Illuminate\Cache\RateLimiter;
 use Illuminate\Http\Request;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use App\Models\Setting;
@@ -28,6 +29,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Blade::directive('cmsText', function ($expression) {
+            return "<?php echo e(app(\\App\\Support\\CmsPageContent::class)->value({$expression})); ?>";
+        });
+        Blade::directive('cmsAsset', function ($expression) {
+            return "<?php echo e(app(\\App\\Support\\CmsPageContent::class)->asset({$expression})); ?>";
+        });
+        Blade::if('cmsVisible', function ($expression) {
+            return app(\App\Support\CmsPageContent::class)->isVisible($expression);
+        });
+
         $this->app->make(RateLimiter::class)->for('api', function (Request $request) {
             return Limit::perMinute(60)->by(optional($request->user())->id ?: $request->ip());
         });

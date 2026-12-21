@@ -11,6 +11,7 @@ class CmsPage extends Model
         'title',
         'path',
         'sections',
+        'content_fields',
         'meta_title',
         'meta_description',
         'is_published',
@@ -21,6 +22,7 @@ class CmsPage extends Model
     {
         return [
             'sections' => 'array',
+            'content_fields' => 'array',
             'is_published' => 'boolean',
             'published_at' => 'datetime',
         ];

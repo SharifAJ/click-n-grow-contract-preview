@@ -1,94 +1,98 @@
 <x-guest-layout :contract_var="'contract_page'">
 
+    @cmsVisible('contract.show_hero')
     <section class="contract-home-hero">
         <picture>
-            <source media="(max-width: 767px)" srcset="{{ asset('images/client-assets/header.png') }}">
-            <img class="contract-home-hero__image" src="{{ asset('images/client-assets/header.png') }}"
+            <source media="(max-width: 767px)" srcset="@cmsAsset('contract.hero_image')">
+            <img class="contract-home-hero__image" src="@cmsAsset('contract.hero_image')"
                 alt="Indian farmer tending medicinal plants in a sunlit field" fetchpriority="high">
         </picture>
         <div class="contract-home-hero__wash" aria-hidden="true"></div>
         <div class="contract-home-hero__content">
-            <p class="contract-home-hero__eyebrow">From Farm to Future</p>
-            <h1 class="contract-home-hero__title">Empowering Herbal Farming, Empowering India's Farmers</h1>
-            <p class="contract-home-hero__intro">We support you at every step - from crop selection to cultivation,
-                harvest, quality assessment, processing, raw material supply and beyond.</p>
+            <p class="contract-home-hero__eyebrow">@cmsText('contract.hero_eyebrow')</p>
+            <h1 class="contract-home-hero__title">@cmsText('contract.hero_title')</h1>
+            <p class="contract-home-hero__intro">@cmsText('contract.hero_intro')</p>
             <div class="contract-home-hero__actions">
-                <a class="contract-home-hero__button contract-home-hero__button--primary" href="#enquiry-form-section">
-                    Register as a Farmer <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                <a class="contract-home-hero__button contract-home-hero__button--primary" href="@cmsText('contract.hero_primary_url')">
+                    @cmsText('contract.hero_primary_label') <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </a>
-                <a class="contract-home-hero__button contract-home-hero__button--secondary" href="#enquiry-form-section">
-                    Buy Herbal Raw Materials <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                <a class="contract-home-hero__button contract-home-hero__button--secondary" href="@cmsText('contract.hero_secondary_url')">
+                    @cmsText('contract.hero_secondary_label') <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
         <p class="contract-home-hero__note" aria-label="Sustainable farming, healthier tomorrow">
-            Sustainable<br>Farming.<br>Healthier<br>Tomorrow.
+            {!! nl2br(e(app(\App\Support\CmsPageContent::class)->value('contract.hero_note'))) !!}
         </p>
         <div class="contract-home-hero__stats" aria-label="Click-N-Grow at a glance">
             <div class="contract-home-hero__stat">
                 <span class="contract-home-hero__icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
-                <span><strong>500+</strong><small>Farmers</small></span>
+                <span><strong>@cmsText('contract.stat_farmers')</strong><small>@cmsText('contract.stat_farmers_label')</small></span>
             </div>
             <div class="contract-home-hero__stat">
                 <span class="contract-home-hero__icon"><i class="fas fa-seedling" aria-hidden="true"></i></span>
-                <span><strong>1,000+</strong><small>Acres</small></span>
+                <span><strong>@cmsText('contract.stat_acres')</strong><small>@cmsText('contract.stat_acres_label')</small></span>
             </div>
             <div class="contract-home-hero__stat">
                 <span class="contract-home-hero__icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
-                <span><strong>10+</strong><small>States</small></span>
+                <span><strong>@cmsText('contract.stat_states')</strong><small>@cmsText('contract.stat_states_label')</small></span>
             </div>
             <div class="contract-home-hero__stat">
                 <span class="contract-home-hero__icon"><i class="fas fa-leaf" aria-hidden="true"></i></span>
-                <span><strong>14+</strong><small>Herbal Crops</small></span>
+                <span><strong>@cmsText('contract.stat_crops')</strong><small>@cmsText('contract.stat_crops_label')</small></span>
             </div>
         </div>
     </section>
+    @endcmsVisible
 
+    @cmsVisible('contract.show_journey')
     <section class="journey-section" aria-labelledby="journey-heading">
         <header class="journey-section__header">
-            <h2 id="journey-heading">From Farm to Future</h2>
-            <p>Our end-to-end model connects farmers to the herbal industry with complete support.</p>
+            <h2 id="journey-heading">@cmsText('contract.journey_title')</h2>
+            <p>@cmsText('contract.journey_intro')</p>
         </header>
 
         <div class="journey-track-wrap">
             <ol class="journey-track" aria-label="Farm-to-herbal-industry process">
                 <li class="journey-step">
-                    <img src="{{ asset('images/client-assets/journey-crop-selection.jpeg') }}" alt="Farmer reviewing medicinal crops" loading="lazy">
-                    <span>Crop<br>Selection</span>
+                    <img src="@cmsAsset('contract.journey_image_1')" alt="Farmer reviewing medicinal crops" loading="lazy">
+                    <span>@cmsText('contract.journey_step_1')</span>
                 </li>
                 <li class="journey-step">
-                    <img src="{{ asset('images/client-assets/journey-cultivation-support.jpeg') }}" alt="Farmer receiving cultivation support" loading="lazy">
-                    <span>Quality Inputs</span>
+                    <img src="@cmsAsset('contract.journey_image_2')" alt="Farmer receiving cultivation support" loading="lazy">
+                    <span>@cmsText('contract.journey_step_2')</span>
                 </li>
                 <li class="journey-step">
-                    <img src="{{ asset('images/client-assets/journey-crop-growth.jpeg') }}" alt="Medicinal plants growing from seed to maturity" loading="lazy">
-                    <span>Cultivation</span>
+                    <img src="@cmsAsset('contract.journey_image_3')" alt="Medicinal plants growing from seed to maturity" loading="lazy">
+                    <span>@cmsText('contract.journey_step_3')</span>
                 </li>
                 <li class="journey-step">
-                    <img src="{{ asset('images/client-assets/journey-field-cultivation.jpeg') }}" alt="Farmer tending medicinal plants" loading="lazy">
-                    <span>Crop Advisory</span>
+                    <img src="@cmsAsset('contract.journey_image_4')" alt="Farmer tending medicinal plants" loading="lazy">
+                    <span>@cmsText('contract.journey_step_4')</span>
                 </li>
                 <li class="journey-step">
-                    <img src="{{ asset('images/client-assets/journey-harvest.jpeg') }}" alt="Medicinal crop being harvested" loading="lazy">
-                    <span>Harvest</span>
+                    <img src="@cmsAsset('contract.journey_image_5')" alt="Medicinal crop being harvested" loading="lazy">
+                    <span>@cmsText('contract.journey_step_5')</span>
                 </li>
                 <li class="journey-step">
-                    <img src="{{ asset('images/client-assets/journey-processing.jpeg') }}" alt="Medicinal herbs being sorted and packed" loading="lazy">
-                    <span>Processing /<br>Grading</span>
+                    <img src="@cmsAsset('contract.journey_image_6')" alt="Medicinal herbs being sorted and packed" loading="lazy">
+                    <span>@cmsText('contract.journey_step_6')</span>
                 </li>
                 <li class="journey-step">
-                    <img src="{{ asset('images/client-assets/organized-herbal-supply.jpeg') }}" alt="Farmers supplying medicinal herbs for processing" loading="lazy">
-                    <span>Raw Material<br>Supply</span>
+                    <img src="@cmsAsset('contract.journey_image_7')" alt="Farmers supplying medicinal herbs for processing" loading="lazy">
+                    <span>@cmsText('contract.journey_step_7')</span>
                 </li>
                 <li class="journey-step">
-                    <img src="{{ asset('images/client-assets/journey-export.jpeg') }}" alt="Processed medicinal herbs prepared for export" loading="lazy">
-                    <span>Herbal Industry</span>
+                    <img src="@cmsAsset('contract.journey_image_8')" alt="Processed medicinal herbs prepared for export" loading="lazy">
+                    <span>@cmsText('contract.journey_step_8')</span>
                 </li>
             </ol>
         </div>
 
         </section>
+    @endcmsVisible
 
+    @cmsVisible('contract.show_why_choose')
     <section class="why-choose-section" aria-labelledby="why-choose-heading">
         <style>
             .why-choose-section {
@@ -222,61 +226,63 @@
             }
         </style>
         <div class="why-choose-section__header">
-            <h2 id="why-choose-heading">Why Choose Click-N-Grow</h2>
-            <a href="#about-section">Learn More About Us <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <h2 id="why-choose-heading">@cmsText('contract.why_title')</h2>
+            <a href="@cmsText('contract.why_link_url')">@cmsText('contract.why_link_label') <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
 
         <div class="why-choose-section__list" aria-label="Why Choose Click-N-Grow benefits">
             <article class="why-choose-item">
                 <div class="why-choose-item__icon"><i class="fas fa-user-tie" aria-hidden="true"></i></div>
                 <div class="why-choose-item__content">
-                    <h3>Expert Agronomy Support</h3>
-                    <p>Guidance on crop selection, cultivation and best practices.</p>
+                    <h3>@cmsText('contract.why_item_1_title')</h3>
+                    <p>@cmsText('contract.why_item_1_description')</p>
                 </div>
             </article>
 
             <article class="why-choose-item">
                 <div class="why-choose-item__icon"><i class="fas fa-seedling" aria-hidden="true"></i></div>
                 <div class="why-choose-item__content">
-                    <h3>Field Support for Cultivation</h3>
-                    <p>On-ground support from our experts.</p>
+                    <h3>@cmsText('contract.why_item_2_title')</h3>
+                    <p>@cmsText('contract.why_item_2_description')</p>
                 </div>
             </article>
 
             <article class="why-choose-item">
                 <div class="why-choose-item__icon"><i class="fas fa-boxes-stacked" aria-hidden="true"></i></div>
                 <div class="why-choose-item__content">
-                    <h3>Quality Inputs &amp; Planting Material</h3>
-                    <p>Access to quality nursery and planting material.</p>
+                    <h3>@cmsText('contract.why_item_3_title')</h3>
+                    <p>@cmsText('contract.why_item_3_description')</p>
                 </div>
             </article>
 
             <article class="why-choose-item">
                 <div class="why-choose-item__icon"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
                 <div class="why-choose-item__content">
-                    <h3>Market Linkage / Buyback</h3>
-                    <p>Reliable market access and buyback support.</p>
+                    <h3>@cmsText('contract.why_item_4_title')</h3>
+                    <p>@cmsText('contract.why_item_4_description')</p>
                 </div>
             </article>
 
             <article class="why-choose-item">
                 <div class="why-choose-item__icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
                 <div class="why-choose-item__content">
-                    <h3>Quality &amp; Traceability</h3>
-                    <p>Focus on quality, growing and full traceability.</p>
+                    <h3>@cmsText('contract.why_item_5_title')</h3>
+                    <p>@cmsText('contract.why_item_5_description')</p>
                 </div>
             </article>
 
             <article class="why-choose-item">
                 <div class="why-choose-item__icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
                 <div class="why-choose-item__content">
-                    <h3>Pan India Operations</h3>
-                    <p>Working with a network across multiple regions.</p>
+                    <h3>@cmsText('contract.why_item_6_title')</h3>
+                    <p>@cmsText('contract.why_item_6_description')</p>
                 </div>
             </article>
         </div>
     </section>
 
+    @endcmsVisible
+    @cmsVisible('contract.show_india_presence')
     <section class="india-presence-section" aria-labelledby="india-presence-heading">
         <style>
             .india-presence-section {
@@ -557,41 +563,41 @@
         <div class="india-presence-section__inner">
             <div class="india-presence-section__content">
                 <div class="india-presence-section__header">
-                    <p class="india-presence-section__eyebrow">A growing national network</p>
-                    <h2 id="india-presence-heading">Our Presence Across India</h2>
-                    <p class="india-presence-section__description">Building a strong network of herbal farmers across the country.</p>
+                    <p class="india-presence-section__eyebrow">@cmsText('contract.india_eyebrow')</p>
+                    <h2 id="india-presence-heading">@cmsText('contract.india_title')</h2>
+                    <p class="india-presence-section__description">@cmsText('contract.india_description')</p>
                 </div>
 
                 <div class="india-presence-section__stats" aria-label="Company presence statistics">
                     <div class="india-presence-stat">
                         <span class="india-presence-stat__icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
                         <div class="india-presence-stat__value">
-                            <strong>500+</strong>
-                            <small>Farmers</small>
+                            <strong>@cmsText('contract.stat_farmers')</strong>
+                            <small>@cmsText('contract.stat_farmers_label')</small>
                         </div>
                     </div>
 
                     <div class="india-presence-stat">
                         <span class="india-presence-stat__icon"><i class="fas fa-seedling" aria-hidden="true"></i></span>
                         <div class="india-presence-stat__value">
-                            <strong>1,000+</strong>
-                            <small>Acres</small>
+                            <strong>@cmsText('contract.stat_acres')</strong>
+                            <small>@cmsText('contract.stat_acres_label')</small>
                         </div>
                     </div>
 
                     <div class="india-presence-stat">
                         <span class="india-presence-stat__icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
                         <div class="india-presence-stat__value">
-                            <strong>10+</strong>
-                            <small>States</small>
+                            <strong>@cmsText('contract.stat_states')</strong>
+                            <small>@cmsText('contract.stat_states_label')</small>
                         </div>
                     </div>
 
                     <div class="india-presence-stat">
                         <span class="india-presence-stat__icon"><i class="fas fa-leaf" aria-hidden="true"></i></span>
                         <div class="india-presence-stat__value">
-                            <strong>14+</strong>
-                            <small>Herbal Crops</small>
+                            <strong>@cmsText('contract.stat_crops')</strong>
+                            <small>@cmsText('contract.stat_crops_label')</small>
                         </div>
                     </div>
                 </div>
@@ -600,22 +606,24 @@
             <aside class="india-presence-section__callout" aria-label="Expanding herbal farming opportunities across India">
                 <span class="india-presence-section__callout-icon"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span>
                 <div class="india-presence-section__callout-copy">
-                    <span class="india-presence-section__callout-label">Growing together</span>
-                    <p class="india-presence-section__tagline">Expanding herbal farming opportunities across India.</p>
+                    <span class="india-presence-section__callout-label">@cmsText('contract.india_callout_label')</span>
+                    <p class="india-presence-section__tagline">@cmsText('contract.india_tagline')</p>
                 </div>
             </aside>
         </div>
     </section>
+    @endcmsVisible
     <!-- Alpine.js -->
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
 
 
     <!-- Success Stories -->
+    @cmsVisible('contract.show_success_stories')
     <div class="bg-green-100" x-data="testimonialSlider()" x-init="initAutoScroll()">
         <div class="mt-16 text-center">
             <br>
-            <h2 class="text-3xl font-bold text-[#3d693c] mb-4">{{ __('messages.success_stories') }}</h2>
+            <h2 class="text-3xl font-bold text-[#3d693c] mb-4">@cmsText('contract.stories_title')</h2>
             <div class="w-24 h-1 bg-[#90ee90] mx-auto rounded-full"></div>
         </div>
         <p class="mb-8 text-center text-gray-600"></p>
@@ -650,6 +658,7 @@
             </div>
         </section>
     </div>
+    @endcmsVisible
 
     <script>
         function testimonialSlider() {
@@ -778,11 +787,12 @@
 
 
     <!-- YouTube Section -->
+    @cmsVisible('contract.show_videos')
     <section class="py-16 bg-gray-100">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <!-- Heading -->
             <h2 class="text-3xl md:text-4xl font-bold text-green-900 mb-10">
-                 {{ __('messages.youtube_section_title') }}
+                 @cmsText('contract.videos_title')
             </h2>
 
             <!-- Video Grid -->
@@ -790,7 +800,7 @@
 
                 <!-- Video 1 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/LojMUZgCnvk"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_1_url')"
                         title="YouTube video 1" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -799,7 +809,7 @@
 
                 <!-- Video 2 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/gfXgCt_-aFc"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_2_url')"
                         title="YouTube video 2" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -808,7 +818,7 @@
 
                 <!-- Video 3 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/8Y0DLiW7ThI"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_3_url')"
                         title="YouTube video 3" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -817,7 +827,7 @@
 
                 <!-- Video 4 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/uv1UpkrvjCI"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_4_url')"
                         title="YouTube video 4" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -826,7 +836,7 @@
 
                 <!-- Video 5 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/7V608fY9RV4"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_5_url')"
                         title="YouTube video 5" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -835,7 +845,7 @@
 
                 <!-- Video 6 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/pWMVSiEGQwA"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_6_url')"
                         title="YouTube video 6" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -844,7 +854,7 @@
 
                 <!-- Video 7 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/MvwMeCjtOew"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_7_url')"
                         title="YouTube video 7" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -853,7 +863,7 @@
 
                 <!-- Video 8 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/Rfg_-KtoA38"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_8_url')"
                         title="YouTube video 8" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -862,7 +872,7 @@
 
                 <!-- Video 9 -->
                 <div class="aspect-w-16 aspect-h-9">
-                    <iframe class="w-full h-full rounded-xl shadow-lg" src="https://www.youtube.com/embed/hvC3aAdCpYI"
+                    <iframe class="w-full h-full rounded-xl shadow-lg" src="@cmsText('contract.video_9_url')"
                         title="YouTube video 9" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
@@ -872,30 +882,32 @@
             </div>
         </div>
     </section>
+    @endcmsVisible
 
 
 
     <!-- FAQ Section -->
+    @cmsVisible('contract.show_faq')
     <section class="py-12 bg-white" id="faq" x-data="{ tab: 'general' }">
         <div class="max-w-3xl px-4 mx-auto">
 
             <!-- Heading -->
-            <h2 class="mb-4 text-3xl font-bold text-center text-green-900">{{ __('messages.faq_heading') }}</h2>
+            <h2 class="mb-4 text-3xl font-bold text-center text-green-900">{{ app(\App\Support\CmsPageContent::class)->value('contract.faq_title', __('messages.faq_heading')) }}</h2>
             <div class="w-24 h-1 bg-[#90ee90] mx-auto rounded-full mb-6 text-center"></div>
 
             <!-- Tabs -->
             <div class="flex justify-center mb-6 space-x-4 text-center">
                 <button @click="tab = 'general'" :class="{ 'bg-green-600 text-white': tab === 'general' }"
                     class="px-4 py-2 border rounded-lg hover:bg-green-100">
-                    {{ __('messages.faq_tab_general') }}
+                    @cmsText('contract.faq_tab_general')
                 </button>
                 <button @click="tab = 'government'" :class="{ 'bg-green-600 text-white': tab === 'government' }"
                     class="px-4 py-2 border rounded-lg hover:bg-green-100">
-                    {{ __('messages.faq_tab_government') }}
+                    @cmsText('contract.faq_tab_government')
                 </button>
                 <button @click="tab = 'post'" :class="{ 'bg-green-600 text-white': tab === 'post' }"
                     class="px-4 py-2 border rounded-lg hover:bg-green-100">
-                    {{ __('messages.faq_tab_post') }}
+                    @cmsText('contract.faq_tab_post')
                 </button>
             </div>
 
@@ -1226,18 +1238,20 @@
 
         </div>
     </section>
+    @endcmsVisible
 
 
 
 
     {{-- Crop --}}
+    @cmsVisible('contract.show_crops')
     <section class="py-16" id="contract-crops"
         x-data="{ showModal: false, activeCrop: { icon: '', name: '', details: '', images: [], pdfEn: null, pdfHi: null } }"
         @keydown.escape.window="showModal = false">
         <div class="container max-w-6xl px-4 mx-auto">
             <div class="mt-16 text-center">
                 <h2 class="text-3xl font-bold text-[#3d693c] mb-4">
-                    {{ __('messages.contract_crops_title') }}
+                    {{ app(\App\Support\CmsPageContent::class)->value('contract.crop_section_title', __('messages.contract_crops_title')) }}
                 </h2>
                 <div class="w-24 h-1 bg-[#90ee90] mx-auto rounded-full"></div>
                 <br>
@@ -1308,6 +1322,7 @@
                             class="text-sm font-semibold text-[#2b501e] hover:underline">
                             {{ __('messages.contract_crops_view_details') }}
                         </button>
+                        </div>
                     </div>
                 @endforeach
             </div>
@@ -1358,13 +1373,16 @@
             </div>
         </template>
     </section>
+    @endcmsVisible
 
 
 
-
+    @cmsVisible('contract.show_gallery')
     @include('pages.partials.gallery-news')
+    @endcmsVisible
 
     <!-- Farmer and partner enquiry forms -->
+    @cmsVisible('contract.show_enquiry')
     <section class="relative py-16 text-green-900" x-data="{ activeTab: 'associate' }">
         <!-- Background Image -->
         <div class="absolute inset-0 bg-center bg-cover blur-sm "
@@ -1381,7 +1399,7 @@
             <p class="mt-2 text-lg text-gray-700">Get in touch with our experts today</p> --}}
 
             <h1 class="mb-8 text-3xl font-bold text-center text-green-800 md:text-4xl">
-                {{ __('messages.enquiry_form_title') }}
+                {{ app(\App\Support\CmsPageContent::class)->value('contract.enquiry_title', __('messages.enquiry_form_title')) }}
             </h1>
             <p class="mb-6 text-center text-gray-600">
                  {{ __('messages.enquiry_form_desc') }}
@@ -1916,5 +1934,7 @@
 
 
 
+
+    @endcmsVisible
 
 </x-guest-layout>

@@ -25,8 +25,13 @@
             <div>
                 <label class="mb-1 block font-semibold" for="path">Page path</label>
                 <input class="input input-bordered w-full" id="path" name="path" maxlength="255"
-                    value="{{ old('path', $page->path) }}" placeholder="/new-page or /about" required>
-                <p class="mt-1 text-sm text-gray-500">Use a leading slash. Publishing a page at an existing marketing path replaces that page; unpublishing restores the existing page.</p>
+                    value="{{ old('path', $page->path) }}" placeholder="/new-page or /about" required
+                    {{ $isTemplatePage && $page->exists ? 'readonly' : '' }}>
+                @if ($isTemplatePage && $page->exists)
+                    <p class="mt-1 text-sm text-gray-500">This is a built-in page route; its layout and forms are preserved.</p>
+                @else
+                    <p class="mt-1 text-sm text-gray-500">Use a leading slash. Publishing a page at an existing marketing path replaces that page; unpublishing restores the existing page.</p>
+                @endif
                 @error('path')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
             </div>
 
@@ -45,6 +50,45 @@
                 </div>
             </div>
 
+            @if ($isTemplatePage)
+                <section class="space-y-5" aria-labelledby="content-fields-heading">
+                    <div>
+                        <h2 class="text-xl font-semibold" id="content-fields-heading">Page content</h2>
+                        <p class="text-sm text-gray-500">Edit the copy and media used by this page without changing its layout or forms.</p>
+                    </div>
+                    @foreach ($contentFieldDefinitions as $key => $field)
+                        @php($fieldValue = old("content_fields.$key", $page->content_fields[$key] ?? $field['default'] ?? ''))
+                        <div>
+                            <label class="mb-1 block font-semibold" for="content_fields_{{ $key }}">{{ $field['label'] }}</label>
+                            @if ($field['type'] === 'checkbox')
+                                <input type="hidden" name="content_fields[{{ $key }}]" value="0">
+                                <input class="checkbox checkbox-success" id="content_fields_{{ $key }}"
+                                    type="checkbox" name="content_fields[{{ $key }}]" value="1"
+                                    @checked(filter_var($fieldValue, FILTER_VALIDATE_BOOLEAN))>
+                            @elseif ($field['type'] === 'textarea')
+                                <textarea class="textarea textarea-bordered w-full" id="content_fields_{{ $key }}"
+                                    name="content_fields[{{ $key }}]" rows="3">{{ $fieldValue }}</textarea>
+                            @else
+                                <input class="input input-bordered w-full" id="content_fields_{{ $key }}"
+                                    type="{{ in_array($field['type'], ['email', 'url'], true) ? $field['type'] : 'text' }}"
+                                    name="content_fields[{{ $key }}]" value="{{ $fieldValue }}">
+                                @if ($field['type'] === 'image')
+                                    <select class="select select-bordered mt-2 w-full" data-content-media-selector="content_fields_{{ $key }}">
+                                        <option value="">Choose an image from the media library</option>
+                                        @foreach ($mediaAssets->filter(fn ($asset) => str_starts_with($asset->mime_type, 'image/')) as $asset)
+                                            <option value="{{ 'storage/' . $asset->file_path }}"
+                                                @selected(in_array($fieldValue, [$asset->url, 'storage/' . $asset->file_path], true))>
+                                                {{ $asset->title ?: $asset->original_name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                @endif
+                            @endif
+                            @error("content_fields.$key")<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
+                        </div>
+                    @endforeach
+                </section>
+            @else
             <section aria-labelledby="sections-heading">
                 <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -65,6 +109,7 @@
             <template id="cms-section-template">
                 @include('dashboard.cms.pages.section-fields', ['section' => [], 'mediaAssets' => $mediaAssets])
             </template>
+            @endif
 
             <label class="flex items-center gap-3">
                 <input type="hidden" name="is_published" value="0">
@@ -82,10 +127,19 @@
 
     <script>
         (() => {
-            const form = document.getElementById('cms-page-form');
             const sections = document.getElementById('cms-sections');
             const template = document.getElementById('cms-section-template');
 
+            document.querySelectorAll('[data-content-media-selector]').forEach((selector) => {
+                selector.addEventListener('change', () => {
+                    if (selector.value) {
+                        document.getElementById(selector.dataset.contentMediaSelector).value = selector.value;
+                    }
+                });
+            });
+
+            if (!sections || !template) return;
+            const form = document.getElementById('cms-page-form');
             const updateNames = () => {
                 Array.from(sections.children).forEach((section, index) => {
                     section.querySelectorAll('[data-field]').forEach((field) => {

@@ -153,6 +153,8 @@ Route::middleware(['auth:admin'])->group(function () {
             'destroy' => 'admin.gallery.destroy',
         ]);
 
+    Route::post('admin/cms/pages/templates/{templateKey}', [CmsPageController::class, 'createFromTemplate'])
+        ->name('admin.cms.pages.templates.store');
     Route::resource('admin/cms/pages', CmsPageController::class)
         ->except(['show'])
         ->names('admin.cms.pages');
