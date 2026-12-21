@@ -21,6 +21,10 @@
             <x-sidebar-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" icon="fa-solid fa-tachometer-alt" text="Dashboard" />
             <x-sidebar-link :href="route('admin.blogs.index')" :active="request()->routeIs('admin.blogs.*')" icon="fa-solid fa-newspaper" text="Blog Posts" />
             <x-sidebar-link :href="route('admin.gallery.index')" :active="request()->routeIs('admin.gallery.*')" icon="fa-solid fa-images" text="Image Gallery" />
+            <x-sidebar-link :href="route('admin.cms.pages.index')" :active="request()->routeIs('admin.cms.pages.*')" icon="fa-solid fa-file-lines" text="Website Pages" />
+            <x-sidebar-link :href="route('admin.cms.media.index')" :active="request()->routeIs('admin.cms.media.*')" icon="fa-solid fa-photo-film" text="Media Library" />
+            <x-sidebar-link :href="route('admin.cms.types.index')" :active="request()->routeIs('admin.cms.types.*', 'admin.cms.entries.*')" icon="fa-solid fa-layer-group" text="Custom Content" />
+            <x-sidebar-link :href="route('admin.cms.menus.index')" :active="request()->routeIs('admin.cms.menus.*')" icon="fa-solid fa-bars" text="Website Menus" />
             <x-sidebar-link :href="route('admin.careers.index')" :active="request()->routeIs('admin.careers.*')" icon="fa-solid fa-briefcase" text="Career Applications" />
             <x-sidebar-link :href="route('admin.expert-visits.index')" :active="request()->routeIs('admin.expert-visits.*')" icon="fa-solid fa-calendar-check" text="Expert Visits" />
             {{--

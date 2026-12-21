@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\FarmModel;
+use App\Models\CmsMenu;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Http\Request;
@@ -34,6 +35,21 @@ class AppServiceProvider extends ServiceProvider
         // Share the setting variable with all views
         View::composer('*', function ($view) {
             $view->with('setting',  Setting::firstOrNew([]));
+        });
+
+        View::composer('layouts.guest', function ($view) {
+            $menus = CmsMenu::query()
+                ->whereIn('location', ['header', 'footer'])
+                ->with(['rootItems.children' => function ($query) {
+                    $query->visible()->orderBy('sort_order')->orderBy('id');
+                }])
+                ->get()
+                ->keyBy('location');
+
+            $view->with('headerMenuItems', $menus->get('header')?->rootItems ?? collect());
+            $view->with('footerMenuItems', $menus->get('footer')?->rootItems ?? collect());
+            $view->with('headerMenuConfigured', $menus->has('header'));
+            $view->with('footerMenuConfigured', $menus->has('footer'));
         });
 
         /* // Custom route binding for 'farmId' that only resolves a Farm model if it belongs to the authenticated user, else throows error 404

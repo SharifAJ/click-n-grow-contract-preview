@@ -1231,7 +1231,9 @@
 
 
     {{-- Crop --}}
-    <section class="py-16" id="contract-crops" x-data>
+    <section class="py-16" id="contract-crops"
+        x-data="{ showModal: false, activeCrop: { icon: '', name: '', details: '', images: [], pdfEn: null, pdfHi: null } }"
+        @keydown.escape.window="showModal = false">
         <div class="container max-w-6xl px-4 mx-auto">
             <div class="mt-16 text-center">
                 <h2 class="text-3xl font-bold text-[#3d693c] mb-4">
@@ -1244,8 +1246,24 @@
             <!-- Crop Cards -->
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
                 @foreach ($datas as $data)
-                    <div x-data="{ showModal: false }"
-                        class="contract-crop-card">
+                    @php
+                        $images = is_array($data->images)
+                            ? $data->images
+                            : (json_decode($data->images ?? '[]', true) ?? []);
+                        if (is_string($images)) {
+                            $images = json_decode($images, true) ?? [];
+                        }
+                        $images = is_array($images) ? $images : [];
+                        $modalCrop = [
+                            'icon' => $data->icon ?? '',
+                            'name' => $data->name,
+                            'details' => $data->details ?? '',
+                            'images' => array_map(fn ($image) => asset('storage/' . $image), $images),
+                            'pdfEn' => $data->pdf_en ? asset('storage/' . $data->pdf_en) : ($data->fallback_pdf_en ?? null),
+                            'pdfHi' => $data->pdf_hi ? asset('storage/' . $data->pdf_hi) : ($data->fallback_pdf_hi ?? null),
+                        ];
+                    @endphp
+                    <div class="contract-crop-card">
 
                         <img class="contract-crop-card__image" src="{{ $data->display_image ?? asset('images/client-assets/crop-herb.jpg') }}"
                             alt="Herbal crops grown for contract farming" loading="lazy">
@@ -1284,71 +1302,61 @@
                         @endif
 
                         <!-- View Details Button -->
-                        <button @click="showModal = true" class="text-sm font-semibold text-[#2b501e] hover:underline">
+                        <button type="button"
+                            @click="activeCrop = @js($modalCrop); showModal = true"
+                            aria-haspopup="dialog"
+                            class="text-sm font-semibold text-[#2b501e] hover:underline">
                             {{ __('messages.contract_crops_view_details') }}
                         </button>
-
-                        <!-- Modal -->
-                        <div x-show="showModal" x-transition.opacity
-                            class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
-                            style="display: none;" @click.self="showModal = false">
-                            <div
-                                class="bg-white rounded-xl w-full max-w-md shadow-xl relative overflow-y-auto max-h-[90vh] p-6">
-
-                                <!-- Close Button -->
-                                <button class="absolute text-2xl text-gray-500 top-2 right-3 hover:text-red-600"
-                                    @click="showModal = false">&times;</button>
-
-                                <!-- Modal Header -->
-                                <div class="flex items-center mb-4 space-x-3">
-                                    @if ($data->icon)
-                                        <span class="text-2xl">{!! $data->icon !!}</span>
-                                    @endif
-                                    <h3 class="text-xl font-semibold text-green-800">{{ $data->name }} Details</h3>
-                                </div>
-
-                                <!-- ✅ Add this code here to display images -->
-                                @php
-                                    $images = is_array($data->images)
-                                        ? $data->images
-                                        : (json_decode($data->images ?? '[]', true) ?? []);
-                                @endphp
-
-                                @if (!empty($images))
-                                    <div class="grid grid-cols-2 gap-3 mb-4">
-                                        @foreach ($images as $img)
-                                            <img src="{{ asset('storage/' . $img) }}" alt="{{ $data->name }}"
-                                                class="object-cover w-full h-24 border border-gray-300 rounded">
-                                        @endforeach
-                                    </div>
-                                @endif
-
-                                <!-- Modal Details -->
-                                <p class="mb-4 text-sm text-gray-700">{{ $data->details }}</p>
-
-                                <!-- PDFs -->
-                                <div class="flex justify-center gap-4 mt-6">
-                                    @if ($data->pdf_en || $data->fallback_pdf_en)
-                                        <a href="{{ $data->pdf_en ? asset('storage/' . $data->pdf_en) : $data->fallback_pdf_en }}" target="_blank" rel="noopener noreferrer"
-                                            class="px-5 py-2 font-semibold text-white transition bg-green-800 rounded-lg shadow hover:bg-green-900">
-                                            {{ __('messages.contract_crops_pdf_en') }}
-                                        </a>
-                                    @endif
-                                    @if ($data->pdf_hi || $data->fallback_pdf_hi)
-                                        <a href="{{ $data->pdf_hi ? asset('storage/' . $data->pdf_hi) : $data->fallback_pdf_hi }}" target="_blank" rel="noopener noreferrer"
-                                            class="px-5 py-2 font-semibold text-white transition bg-green-800 rounded-lg shadow hover:bg-green-900">
-                                            {{ __('messages.contract_crops_pdf_hi') }}
-                                        </a>
-                                    @endif
-                                </div>
-
-                            </div>
-                        </div>
-                        </div>
                     </div>
                 @endforeach
             </div>
         </div>
+
+        <template x-teleport="body">
+            <div x-show="showModal" x-transition.opacity
+                class="fixed inset-0 z-[10000] flex items-center justify-center bg-black bg-opacity-50 p-4"
+                style="display: none;" @click.self="showModal = false">
+                <div role="dialog" aria-modal="true" :aria-label="activeCrop.name + ' details'"
+                    class="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl bg-white p-6 shadow-xl">
+                    <button type="button" class="absolute right-3 top-2 text-2xl text-gray-500 hover:text-red-600"
+                        aria-label="Close crop details" @click="showModal = false">&times;</button>
+
+                    <div class="mb-4 flex items-center space-x-3">
+                        <span class="text-2xl" x-text="activeCrop.icon"></span>
+                        <h3 class="text-xl font-semibold text-green-800">
+                            <span x-text="activeCrop.name"></span> Details
+                        </h3>
+                    </div>
+
+                    <template x-if="activeCrop.images.length">
+                        <div class="mb-4 grid grid-cols-2 gap-3">
+                            <template x-for="image in activeCrop.images" :key="image">
+                                <img :src="image" :alt="activeCrop.name" loading="eager" decoding="async"
+                                    class="h-24 w-full rounded border border-gray-300 object-cover">
+                            </template>
+                        </div>
+                    </template>
+
+                    <p class="mb-4 text-sm text-gray-700" x-text="activeCrop.details"></p>
+
+                    <div class="mt-6 flex justify-center gap-4">
+                        <template x-if="activeCrop.pdfEn">
+                            <a :href="activeCrop.pdfEn" target="_blank" rel="noopener noreferrer"
+                                class="rounded-lg bg-green-800 px-5 py-2 font-semibold text-white shadow transition hover:bg-green-900">
+                                {{ __('messages.contract_crops_pdf_en') }}
+                            </a>
+                        </template>
+                        <template x-if="activeCrop.pdfHi">
+                            <a :href="activeCrop.pdfHi" target="_blank" rel="noopener noreferrer"
+                                class="rounded-lg bg-green-800 px-5 py-2 font-semibold text-white shadow transition hover:bg-green-900">
+                                {{ __('messages.contract_crops_pdf_hi') }}
+                            </a>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
     </section>
 
 

@@ -110,11 +110,16 @@
 				<div class="navbar-center hidden lg:flex">
 					<!-- Centered Menu -->
 					<ul class="menu menu-horizontal space-x-4 px-4">
-						<li><a href="{{ route('about') }}">{{ __('messages.about_us') }}</a></li>
-						<li><a href="{{ route('contract') }}">{{ __('messages.contract') }}</a></li>
-						<li><a href="{{ route('trading-export') }}">Trading and Export</a></li>
-						<li><a href="{{ route('expert-visit-registration') }}">Expert Visit Registration</a></li>
-						<li><a href="{{ route('blogs.index') }}">Blogs</a></li>
+						@if ($headerMenuConfigured)
+							<x-cms-menu :items="$headerMenuItems" />
+						@else
+							<li><a href="{{ route('about') }}">{{ __('messages.about_us') }}</a></li>
+							<li><a href="{{ route('contract') }}">{{ __('messages.contract') }}</a></li>
+							<li><a href="{{ route('trading-export') }}">Trading and Export</a></li>
+							<li><a href="{{ route('expert-visit-registration') }}">Expert Visit Registration</a></li>
+							<li><a href="{{ route('blogs.index') }}">Blogs</a></li>
+							<li><a href="{{ route('careers') }}">Careers</a></li>
+						@endif
 
 						{{--
 						<li><a href="#">{{ __('messages.home') }}</a></li>
@@ -166,8 +171,6 @@
 
 						<li><a href="#">{{ __('messages.faq') }}</a></li>
 						--}}
-						<li><a href="{{ route('careers') }}">Careers</a></li>
-
 						<li class="group dropdown dropdown-hover">
 							<label class="flex cursor-pointer items-center space-x-2" tabindex="0">
 								<span>{{ __('messages.language') }}</span>
@@ -243,19 +246,25 @@
                                 <li class="click-grow-footer__contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a class="break-all" href="mailto:info@ekisanzone.com">info@ekisanzone.com</a></li>
                             </ul>
                         </section>
-                        <section class="click-grow-footer__col click-grow-footer__col--card">
-                            <h3>Quick Links</h3>
-                            <ul>
-                                <li><a href="{{ route('home') }}">Home</a></li>
-                                <li><a href="{{ route('about') }}">About Us</a></li>
-                                <li><a href="{{ route('contract') }}">Contract Farming</a></li>
-                                <li><a href="{{ route('trading-export') }}">Trading &amp; Export</a></li>
-                                <li><a href="{{ route('expert-visit-registration') }}">Expert Visit Registration</a></li>
-                                <li><a href="{{ route('blogs.index') }}">Blogs</a></li>
-                                <li><a href="{{ route('contact-us') }}">Contact Us</a></li>
-                                <li><a href="{{ route('careers') }}">Careers</a></li>
-                            </ul>
-                        </section>
+                        @if (!$footerMenuConfigured || $footerMenuItems->isNotEmpty())
+                            <section class="click-grow-footer__col click-grow-footer__col--card">
+                                <h3>Quick Links</h3>
+                                <ul>
+                                    @if ($footerMenuConfigured)
+                                        <x-cms-menu :items="$footerMenuItems" variant="footer" />
+                                    @else
+                                    <li><a href="{{ route('home') }}">Home</a></li>
+                                    <li><a href="{{ route('about') }}">About Us</a></li>
+                                    <li><a href="{{ route('contract') }}">Contract Farming</a></li>
+                                    <li><a href="{{ route('trading-export') }}">Trading &amp; Export</a></li>
+                                    <li><a href="{{ route('expert-visit-registration') }}">Expert Visit Registration</a></li>
+                                    <li><a href="{{ route('blogs.index') }}">Blogs</a></li>
+                                    <li><a href="{{ route('contact-us') }}">Contact Us</a></li>
+                                    <li><a href="{{ route('careers') }}">Careers</a></li>
+                                    @endif
+                                </ul>
+                            </section>
+                        @endif
                         <section class="click-grow-footer__col click-grow-footer__col--card">
                             <h3>Our Services</h3>
                             <ul>
@@ -283,12 +292,16 @@
 		<div class="drawer-side z-50">
 			<label class="drawer-overlay" for="custom-mobile-menu-drawer" aria-label="close sidebar"></label>
 			<ul class="menu min-h-full w-80 bg-base-100 p-4">
-				<li><a href="{{ route('about') }}"><b>{{ __('messages.about_us') }}</b></a></li>
-				<li><a href="{{ route('contract') }}"><b>{{ __('messages.contract') }}</b></a></li>
-				<li><a href="{{ route('trading-export') }}"><b>Trading and Export</b></a></li>
-				<li><a href="{{ route('expert-visit-registration') }}"><b>Expert Visit Registration</b></a></li>
-				<li><a href="{{ route('blogs.index') }}"><b>Blogs</b></a></li>
-				<li><a href="{{ route('careers') }}"><b>Careers</b></a></li>
+				@if ($headerMenuConfigured)
+					<x-cms-menu :items="$headerMenuItems" variant="mobile" />
+				@else
+					<li><a href="{{ route('about') }}"><b>{{ __('messages.about_us') }}</b></a></li>
+					<li><a href="{{ route('contract') }}"><b>{{ __('messages.contract') }}</b></a></li>
+					<li><a href="{{ route('trading-export') }}"><b>Trading and Export</b></a></li>
+					<li><a href="{{ route('expert-visit-registration') }}"><b>Expert Visit Registration</b></a></li>
+					<li><a href="{{ route('blogs.index') }}"><b>Blogs</b></a></li>
+					<li><a href="{{ route('careers') }}"><b>Careers</b></a></li>
+				@endif
 				{{--
 				<li><a href="#"><b>{{ __('messages.footer.home') }}</b></a></li>
 

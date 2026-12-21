@@ -2,6 +2,7 @@
 
 use App\Console\Commands\ImageAdvisoryCron;
 use App\Http\Middleware\LanguageMiddleware;
+use App\Http\Middleware\CmsPageOverride;
 use App\Jobs\FetchSatelliteData;
 use App\Listeners\TrackSatyuktApiRequests;
 use App\Services\ApiHelperService;
@@ -195,6 +196,7 @@ return Application::configure(basePath: dirname(__DIR__))
         
         $middleware->web(append: [
             LanguageMiddleware::class,
+            CmsPageOverride::class,
         ]);
     })
 

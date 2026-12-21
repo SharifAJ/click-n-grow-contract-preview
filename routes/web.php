@@ -10,6 +10,11 @@ use App\Http\Controllers\TradingEnquiryController;
 use App\Http\Controllers\Web\ContactUsController;
 use App\Http\Controllers\Web\BlogPostController;
 use App\Http\Controllers\Web\GalleryItemController;
+use App\Http\Controllers\Web\CmsPageController;
+use App\Http\Controllers\Web\CmsMediaController;
+use App\Http\Controllers\Web\CmsContentTypeController;
+use App\Http\Controllers\Web\CmsContentEntryController;
+use App\Http\Controllers\Web\CmsMenuController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\ExpertVisitController;
 use App\Http\Controllers\Web\FarmerController;
@@ -148,6 +153,26 @@ Route::middleware(['auth:admin'])->group(function () {
             'destroy' => 'admin.gallery.destroy',
         ]);
 
+    Route::resource('admin/cms/pages', CmsPageController::class)
+        ->except(['show'])
+        ->names('admin.cms.pages');
+    Route::get('admin/cms/media', [CmsMediaController::class, 'index'])->name('admin.cms.media.index');
+    Route::post('admin/cms/media', [CmsMediaController::class, 'store'])->name('admin.cms.media.store');
+    Route::put('admin/cms/media/{media}', [CmsMediaController::class, 'update'])->name('admin.cms.media.update');
+    Route::delete('admin/cms/media/{media}', [CmsMediaController::class, 'destroy'])->name('admin.cms.media.destroy');
+    Route::resource('admin/cms/types', CmsContentTypeController::class)
+        ->except(['show'])
+        ->names('admin.cms.types');
+    Route::resource('admin/cms/menus', CmsMenuController::class)
+        ->except(['show'])
+        ->names('admin.cms.menus');
+    Route::get('admin/cms/types/{type}/entries', [CmsContentEntryController::class, 'index'])->name('admin.cms.entries.index');
+    Route::get('admin/cms/types/{type}/entries/create', [CmsContentEntryController::class, 'create'])->name('admin.cms.entries.create');
+    Route::post('admin/cms/types/{type}/entries', [CmsContentEntryController::class, 'store'])->name('admin.cms.entries.store');
+    Route::get('admin/cms/types/{type}/entries/{entry}/edit', [CmsContentEntryController::class, 'edit'])->name('admin.cms.entries.edit');
+    Route::put('admin/cms/types/{type}/entries/{entry}', [CmsContentEntryController::class, 'update'])->name('admin.cms.entries.update');
+    Route::delete('admin/cms/types/{type}/entries/{entry}', [CmsContentEntryController::class, 'destroy'])->name('admin.cms.entries.destroy');
+
     Route::get('/admin/careers', [CareerController::class, 'applications'])->name('admin.careers.index');
     Route::get('/admin/careers/{careerApplication}/resume', [CareerController::class, 'resume'])->name('admin.careers.resume');
 
@@ -256,6 +281,12 @@ Route::prefix('contract-farming')->middleware('auth:admin')->group(function () {
 
 
 require __DIR__ . '/auth.php';
+
+Route::get('/content/{typeSlug}/{entrySlug}', [CmsContentEntryController::class, 'showPublic'])->name('cms.entries.public.show');
+Route::get('/content/{typeSlug}', [CmsContentEntryController::class, 'showArchive'])->name('cms.entries.public.index');
+Route::get('/{cmsPath}', [CmsPageController::class, 'showPublic'])
+    ->where('cmsPath', '.*')
+    ->name('cms.pages.public');
 
 
 /* DOCS */

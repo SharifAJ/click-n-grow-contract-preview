@@ -118,6 +118,16 @@ The state fee tiers are ₹5,000/day for Maharashtra; ₹7,000/day for Madhya Pr
 
 Administrators can create and publish blog posts from **Admin Dashboard → Blog Posts**. After deploying schema changes, run `php artisan migrate --force`, `php artisan storage:link`, and `php artisan db:seed --class=BlogPostSeeder` so the sample posts are loaded and uploaded thumbnails are publicly accessible. The Docker preview runs these setup commands at startup. Draft posts remain hidden from the public blog listing.
 
+## Website CMS
+
+Administrators can create CMS pages and media from **Admin Dashboard → Website Pages / Media Library**. A page stays in draft until it is published. Publishing a CMS page at a supported marketing URL replaces the existing page; unpublishing or deleting the CMS page restores the original page. New CMS pages can use new paths. Existing public marketing routes that contain live forms (contact, careers, and expert visit) and the existing blog routes are reserved so publishing a CMS page cannot silently remove those features. CMS pages are composed from heading, text, image, video, PDF, and call-to-action sections; text is escaped rather than treated as HTML.
+
+The media library accepts JPG, PNG, GIF, WebP, MP4, WebM, and PDF files up to 50 MB. Media can be edited/replaced, but replacement files must remain in the same media category so existing references keep working. Files referenced by pages or custom content cannot be deleted until their references are removed or replaced. Run `php artisan storage:link` after deployment to serve uploaded assets.
+
+Custom post types and their fields are managed in **Admin Dashboard → Custom Content**. Public types can publish entries at `/content/{type}/{entry}` and optionally enable an archive at `/content/{type}`. Image, video, and PDF fields use media-library assets. Website menus are managed in **Admin Dashboard → Website Menus**; assign a menu to Header or Footer to replace those existing link lists, set numeric item order, and select a top-level parent to create a submenu. An empty configured menu intentionally hides that navigation list. Existing static page copy is not automatically imported into CMS blocks; build and review a replacement page before publishing it.
+
+Before deploying, run `php artisan migrate --force` to create the CMS tables. Existing site pages remain unchanged until an administrator publishes their CMS replacements.
+
 ---
 
 # Pipeline Code for Reference
