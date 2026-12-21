@@ -83,22 +83,27 @@ class TradingEnquiryController extends Controller
 
     private function formData(): array
     {
+        $hasManagedCrops = Crop::exists();
         $cropProducts = Crop::query()
-            ->orderBy('name')
+            ->active()
+            ->ordered()
             ->pluck('name')
             ->filter()
             ->unique()
             ->values()
             ->all();
 
-        $products = $cropProducts ?: [
-            'Ashwagandha',
-            'Tulsi',
-            'Aloe Vera',
-            'Shatavari',
-            'Moringa',
-            'Amla',
-        ];
+        $products = $cropProducts;
+        if (!$hasManagedCrops) {
+            $products = [
+                'Ashwagandha',
+                'Tulsi',
+                'Aloe Vera',
+                'Shatavari',
+                'Moringa',
+                'Amla',
+            ];
+        }
         $products[] = 'Multiple crops';
         $products[] = 'Other';
 
